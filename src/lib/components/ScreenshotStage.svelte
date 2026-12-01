@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Project } from '../data';
+  import { t, type Project } from '../i18n';
 
   let { project }: { project: Project } = $props();
 
@@ -47,8 +47,8 @@
   bind:this={el}
   class="relative select-none"
   role="group"
-  aria-roledescription="carrossel"
-  aria-label="Capturas de tela do {project.name}"
+  aria-roledescription={t.ui.carousel}
+  aria-label="{t.ui.screenshotsOf} {project.name}"
   onmouseenter={() => (paused = true)}
   onmouseleave={() => (paused = false)}
   {onpointerdown}
@@ -68,7 +68,7 @@
         type="button"
         tabindex={d === 0 ? -1 : 0}
         onclick={() => go(i)}
-        aria-label="Mostrar tela {i + 1} de {total}"
+        aria-label={t.ui.showScreen(i + 1, total)}
         class="absolute top-1/2 left-1/2 w-[200px] overflow-hidden rounded-[1.6rem] bg-ink-800 ring-1 ring-white/10 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] sm:w-[240px]"
         style="
           transform: translate(-50%, -50%) translateX({d * 46}%) translateZ({-abs * 160}px) rotateY({d * -24}deg) scale({1 - abs * 0.08});
@@ -81,7 +81,7 @@
       >
         <img
           {src}
-          alt="Tela {i + 1} do {project.name}"
+          alt={t.ui.screenAlt(i + 1, project.name)}
           loading="lazy"
           decoding="async"
           draggable="false"
@@ -96,7 +96,7 @@
       <button
         type="button"
         onclick={() => go(i)}
-        aria-label="Ir para tela {i + 1}"
+        aria-label={t.ui.goToScreen(i + 1)}
         aria-current={i === index}
         class="h-1.5 rounded-full transition-all duration-500"
         style="width: {i === index ? 28 : 8}px; background: {i === index

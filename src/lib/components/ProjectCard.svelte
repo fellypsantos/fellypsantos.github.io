@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Project } from '../data';
+  import { t, type Project } from '../i18n';
   import { reveal } from '../attachments/reveal';
   import { spotlight } from '../attachments/spotlight';
   import Icon, { type IconName } from './Icon.svelte';
@@ -8,7 +8,7 @@
   let { project, index }: { project: Project; index: number } = $props();
 
   const flip = $derived(index % 2 === 1);
-  let tab = $state<'produto' | 'engenharia'>('produto');
+  let tab = $state<'product' | 'engineering'>('product');
 
   const linkIcon: Record<Project['links'][number]['kind'], IconName> = {
     play: 'play',
@@ -29,7 +29,7 @@
       <div class="flex items-center gap-4">
         <img
           src={project.icon}
-          alt="Ícone do {project.name}"
+          alt="{t.ui.iconOf} {project.name}"
           width="64"
           height="64"
           class="size-16 rounded-2xl ring-1 ring-white/10"
@@ -43,7 +43,7 @@
           </div>
           <h3 class="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">{project.name}</h3>
           {#if project.publisher}
-            <p class="mt-0.5 text-xs text-slate-500">por <span class="text-slate-300">{project.publisher}</span></p>
+            <p class="mt-0.5 text-xs text-slate-500">{t.ui.by} <span class="text-slate-300">{project.publisher}</span></p>
           {/if}
         </div>
       </div>
@@ -62,24 +62,24 @@
           <span class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-slate-200">
             <Icon name="star" fill class="size-3.5 text-amber-300" />
             {project.rating.value}
-            <span class="text-slate-500">({project.rating.count} avaliações)</span>
+            <span class="text-slate-500">({project.rating.count} {t.ui.ratings})</span>
           </span>
         {/if}
         {#if project.downloads}
           <span class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-slate-200">
             <Icon name="download" class="size-3.5 text-slate-400" />
-            {project.downloads} downloads
+            {project.downloads} {t.ui.downloads}
           </span>
         {/if}
         <span class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-slate-400">
-          atualizado em {project.updated}
+          {t.ui.updatedOn} {project.updated}
         </span>
       </div>
 
       <!-- abas produto / engenharia -->
       <div class="mt-8">
         <div class="inline-flex rounded-xl border border-white/10 bg-white/[0.03] p-1 text-sm" role="tablist">
-          {#each [['produto', 'O produto'], ['engenharia', 'Por trás do código']] as [key, label] (key)}
+          {#each [['product', t.ui.tabProduct], ['engineering', t.ui.tabEngineering]] as [key, label] (key)}
             <button
               role="tab"
               aria-selected={tab === key}
@@ -93,7 +93,7 @@
         </div>
 
         <div role="tabpanel"><ul class="mt-5 space-y-3">
-          {#each tab === 'produto' ? project.highlights : project.engineering as item, i (tab + i)}
+          {#each tab === 'product' ? project.highlights : project.engineering as item, i (tab + i)}
             <li class="flex gap-3 text-[15px] leading-relaxed text-slate-300">
               <span
                 class="mt-1.5 grid size-4 shrink-0 place-items-center rounded-full"

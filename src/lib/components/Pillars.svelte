@@ -1,9 +1,11 @@
 <script lang="ts">
-  import { pillars } from '../data';
+  import { t } from '../i18n';
   import { reveal } from '../attachments/reveal';
   import { spotlight } from '../attachments/spotlight';
   import Icon, { type IconName } from './Icon.svelte';
   import SectionHeader from './SectionHeader.svelte';
+
+  const { pillars } = t;
 
   const gradients = [
     'from-cyan-400 to-sky-500',
@@ -15,11 +17,11 @@
   ];
 </script>
 
-<section id="diferenciais" class="mx-auto max-w-6xl scroll-mt-24 px-6 py-28">
+<section id={t.ids.pillars} class="mx-auto max-w-6xl scroll-mt-24 px-6 py-28">
   <SectionHeader
-    kicker="O que eu entrego"
-    title="Não só código: produto pronto para o mundo real."
-    text="Os mesmos princípios aparecem em todos os meus projetos e são o que eu levo para o seu time."
+    kicker={t.sections.pillars.kicker}
+    title={t.sections.pillars.title}
+    text={t.sections.pillars.text}
   />
 
   <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

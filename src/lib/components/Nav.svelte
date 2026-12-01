@@ -1,6 +1,8 @@
 <script lang="ts">
-  import { nav, profile } from '../data';
+  import { otherLocale, other, rememberLocale, switchHref, t } from '../i18n';
   import Icon from './Icon.svelte';
+
+  const { nav, profile } = t;
 
   let scrollY = $state(0);
   let innerHeight = $state(1);
@@ -46,7 +48,7 @@
       'flex w-full max-w-5xl items-center justify-between rounded-2xl px-4 py-2.5 transition-all duration-500',
       scrolled ? 'glass shadow-[0_8px_40px_-12px_rgba(0,0,0,0.8)]' : 'border border-transparent',
     ]}
-    aria-label="Principal"
+    aria-label={t.ui.navAria}
   >
     <a href="#topo" class="group flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight text-white">
       <span
@@ -77,6 +79,16 @@
 
     <div class="flex items-center gap-2">
       <a
+        href={switchHref(otherLocale)}
+        hreflang={other.meta.htmlLang}
+        lang={other.meta.htmlLang}
+        onclick={() => rememberLocale(otherLocale)}
+        title={other.meta.switchTo}
+        aria-label={other.meta.switchTo}
+        class="grid h-9 place-items-center rounded-lg border border-white/10 px-2.5 font-mono text-xs font-medium text-slate-300 transition hover:border-white/25 hover:bg-white/5 hover:text-white"
+        >{other.meta.switchLabel}</a
+      >
+      <a
         href={profile.links.github}
         target="_blank"
         rel="noreferrer"
@@ -86,15 +98,15 @@
         <Icon name="github" class="size-[18px]" />
       </a>
       <a
-        href="#contato"
+        href="#{t.ids.contact}"
         class="hidden rounded-lg bg-white px-3.5 py-1.5 text-sm font-medium text-ink-950 transition hover:bg-neon-cyan sm:block"
-        >Vamos conversar</a
+        >{t.ui.letsTalk}</a
       >
       <button
         class="grid size-9 place-items-center rounded-lg text-slate-300 hover:bg-white/5 md:hidden"
         onclick={() => (open = !open)}
         aria-expanded={open}
-        aria-label="Abrir menu"
+        aria-label={t.ui.openMenu}
       >
         <Icon name={open ? 'close' : 'menu'} />
       </button>

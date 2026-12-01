@@ -1,18 +1,20 @@
 <script lang="ts">
-  import { company, profile } from '../data';
+  import { t } from '../i18n';
   import { reveal } from '../attachments/reveal';
   import Icon, { type IconName } from './Icon.svelte';
+
+  const { company, profile } = t;
 
   const channels = (
     [
       { label: 'LinkedIn', href: profile.links.linkedin, icon: 'linkedin' },
       { label: 'GitHub', href: profile.links.github, icon: 'github' },
-      { label: 'E-mail', href: profile.links.email ? `mailto:${profile.links.email}` : '', icon: 'mail' },
+      { label: t.ui.email, href: profile.links.email ? `mailto:${profile.links.email}` : '', icon: 'mail' },
     ] satisfies { label: string; href: string; icon: IconName }[]
   ).filter((c) => c.href);
 </script>
 
-<section id="contato" class="mx-auto max-w-6xl scroll-mt-24 px-6 py-28">
+<section id={t.ids.contact} class="mx-auto max-w-6xl scroll-mt-24 px-6 py-28">
   <div
     {@attach reveal()}
     class="relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-ink-900/70 px-6 py-20 text-center backdrop-blur-xl sm:px-16"
@@ -25,9 +27,9 @@
     ></div>
 
     <div class="relative">
-      <p class="font-mono text-xs tracking-[0.25em] text-neon-cyan uppercase">Vamos trabalhar juntos</p>
+      <p class="font-mono text-xs tracking-[0.25em] text-neon-cyan uppercase">{t.sections.contact.kicker}</p>
       <h2 class="mx-auto mt-5 max-w-3xl font-display text-4xl font-bold tracking-tight text-balance text-white sm:text-6xl">
-        Vamos construir algo que as pessoas <span class="text-gradient animate-gradient">realmente usem?</span>
+        {t.sections.contact.titleStart} <span class="text-gradient animate-gradient">{t.sections.contact.titleHighlight}</span>
       </h2>
       <div class="relative mx-auto mt-12 w-fit">
         <div class="absolute inset-0 -z-10 scale-125 rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.08),transparent)] blur-2xl"></div>

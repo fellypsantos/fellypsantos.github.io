@@ -1,10 +1,12 @@
 <script lang="ts">
-  import { openSource, profile } from '../data';
+  import { t } from '../i18n';
   import { reveal } from '../attachments/reveal';
   import { spotlight } from '../attachments/spotlight';
   import { tilt } from '../attachments/tilt';
   import Icon from './Icon.svelte';
   import SectionHeader from './SectionHeader.svelte';
+
+  const { openSource, profile } = t;
 
   const langColor: Record<string, string> = {
     JavaScript: '#f7df1e',
@@ -14,11 +16,11 @@
   };
 </script>
 
-<section id="open-source" class="mx-auto max-w-6xl scroll-mt-24 px-6 py-28">
+<section id={t.ids.openSource} class="mx-auto max-w-6xl scroll-mt-24 px-6 py-28">
   <SectionHeader
-    kicker="Open source"
-    title="Ferramentas que nasceram de problemas do dia a dia."
-    text="Automação para sistemas do SUS, utilitários desktop e bibliotecas de baixo nível, todos abertos no GitHub."
+    kicker={t.sections.openSource.kicker}
+    title={t.sections.openSource.title}
+    text={t.sections.openSource.text}
   />
 
   <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -58,7 +60,7 @@
     rel="noreferrer"
     class="group mt-10 inline-flex items-center gap-2 font-mono text-sm text-slate-400 transition hover:text-white"
   >
-    <Icon name="github" class="size-4" /> ver todos os repositórios
+    <Icon name="github" class="size-4" /> {t.ui.allRepos}
     <Icon name="arrowRight" class="size-4 transition-transform group-hover:translate-x-1" />
   </a>
 </section>

@@ -1,14 +1,16 @@
 <script lang="ts">
-  import { credentials, journey } from '../data';
+  import { t } from '../i18n';
   import { reveal } from '../attachments/reveal';
   import SectionHeader from './SectionHeader.svelte';
+
+  const { credentials, journey } = t;
 </script>
 
-<section id="trajetoria" class="mx-auto max-w-6xl scroll-mt-24 px-6 py-28">
+<section id={t.ids.journey} class="mx-auto max-w-6xl scroll-mt-24 px-6 py-28">
   <SectionHeader
-    kicker="Trajetória"
-    title="Mais de uma década transformando processos em software."
-    text="Comecei ensinando VBA e automatizando tarefas repetitivas. Hoje entrego APIs, dashboards, apps mobile e ferramentas desktop, sempre com foco em código limpo e impacto real."
+    kicker={t.sections.journey.kicker}
+    title={t.sections.journey.title}
+    text={t.sections.journey.text}
   />
 
   <ol class="relative">
@@ -43,7 +45,7 @@
 
   <div class="mt-16 grid gap-4 sm:grid-cols-2">
     <div {@attach reveal()} class="rounded-3xl border border-white/[0.07] bg-ink-900/60 p-7 backdrop-blur-xl">
-      <h3 class="font-mono text-xs tracking-[0.2em] text-slate-500 uppercase">Idiomas</h3>
+      <h3 class="font-mono text-xs tracking-[0.2em] text-slate-500 uppercase">{t.ui.languages}</h3>
       <ul class="mt-5 space-y-3">
         {#each credentials.languages as l (l.name)}
           <li class="flex items-baseline justify-between gap-4 border-b border-white/[0.06] pb-3 last:border-none last:pb-0">
@@ -54,7 +56,7 @@
       </ul>
     </div>
     <div {@attach reveal(90)} class="rounded-3xl border border-white/[0.07] bg-ink-900/60 p-7 backdrop-blur-xl">
-      <h3 class="font-mono text-xs tracking-[0.2em] text-slate-500 uppercase">Certificações</h3>
+      <h3 class="font-mono text-xs tracking-[0.2em] text-slate-500 uppercase">{t.ui.certifications}</h3>
       <ul class="mt-5 flex flex-wrap gap-2">
         {#each credentials.certifications as c (c)}
           <li class="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-sm text-slate-300">{c}</li>

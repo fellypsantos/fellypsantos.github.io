@@ -1,7 +1,9 @@
 <script lang="ts">
-  import { profile, projects, stats } from '../data';
+  import { t } from '../i18n';
   import { reveal } from '../attachments/reveal';
   import Icon from './Icon.svelte';
+
+  const { profile, projects, stats } = t;
 
   // Efeito de digitação alternando os papéis
   let roleIndex = $state(0);
@@ -63,14 +65,14 @@
       {/if}
 
       <p {@attach reveal(80)} class="font-mono text-sm text-slate-400">
-        <span class="text-neon-cyan">~/</span>olá, eu sou
+        <span class="text-neon-cyan">~/</span>{t.ui.hello}
       </p>
       <h1
         {@attach reveal(140)}
         class="mt-3 font-display text-6xl leading-[0.95] font-bold tracking-tighter text-white sm:text-7xl lg:text-8xl"
       >
         {profile.firstName}<br />
-        <span class="text-gradient animate-gradient">Santos</span>
+        <span class="text-gradient animate-gradient">{profile.lastName}</span>
       </h1>
 
       <p {@attach reveal(220)} class="mt-6 h-8 font-mono text-lg text-slate-300 sm:text-xl" aria-live="polite">
@@ -85,20 +87,20 @@
 
       <div {@attach reveal(380)} class="mt-10 flex flex-wrap gap-3">
         <a
-          href="#projetos"
+          href="#{t.ids.projects}"
           class="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-white px-6 py-3 font-medium text-ink-950 transition hover:shadow-[0_0_40px_-5px_rgba(167,139,250,0.7)]"
         >
           <span
             class="absolute inset-0 -translate-x-full bg-gradient-to-r from-neon-cyan via-neon-violet to-neon-pink transition-transform duration-500 group-hover:translate-x-0"
           ></span>
-          <span class="relative">Ver projetos</span>
+          <span class="relative">{t.ui.seeProjects}</span>
           <Icon name="arrowRight" class="relative size-4 transition-transform group-hover:translate-x-1" />
         </a>
         <a
-          href="#contato"
+          href="#{t.ids.contact}"
           class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-6 py-3 font-medium text-white backdrop-blur transition hover:border-white/25 hover:bg-white/[0.07]"
         >
-          Entrar em contato
+          {t.ui.getInTouch}
         </a>
       </div>
     </div>
@@ -112,7 +114,7 @@
       <div class="absolute inset-[36%] grid place-items-center rounded-full glass">
         <div class="text-center">
           <div class="font-display text-4xl font-bold text-white">3</div>
-          <div class="font-mono text-[10px] tracking-widest text-slate-400 uppercase">apps no ar</div>
+          <div class="font-mono text-[10px] tracking-widest text-slate-400 uppercase">{t.ui.appsLive}</div>
         </div>
       </div>
 
@@ -153,10 +155,10 @@
   </dl>
 
   <a
-    href="#projetos"
+    href="#{t.ids.projects}"
     class="mx-auto mt-14 flex flex-col items-center gap-2 font-mono text-xs text-slate-500 transition hover:text-slate-300"
   >
-    role para explorar
+    {t.ui.scrollHint}
     <Icon name="arrowDown" class="size-4 animate-float" />
   </a>
 </section>

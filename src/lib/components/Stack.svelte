@@ -1,8 +1,10 @@
 <script lang="ts">
-  import { stack } from '../data';
+  import { t } from '../i18n';
+
+  const { stack } = t;
 </script>
 
-<section aria-label="Tecnologias" class="relative overflow-hidden py-16">
+<section aria-label={t.ui.technologies} class="relative overflow-hidden py-16">
   <ul class="sr-only">
     {#each stack.flat() as tech}<li>{tech}</li>{/each}
   </ul>

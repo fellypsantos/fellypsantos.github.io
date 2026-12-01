@@ -1,8 +1,10 @@
 <script lang="ts">
-  import { impactCase } from '../data';
+  import { t } from '../i18n';
   import { reveal } from '../attachments/reveal';
   import { spotlight } from '../attachments/spotlight';
   import type { Attachment } from 'svelte/attachments';
+
+  const { impactCase } = t;
 
   /** Conta de 0 até o valor quando o número entra na tela. */
   function countUp(target: number): Attachment<HTMLElement> {
@@ -47,7 +49,7 @@
   <div class="relative grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-14">
     <div>
       <div class="flex flex-wrap items-center gap-3 font-mono text-[11px] tracking-widest text-slate-500 uppercase">
-        <span class="rounded-md border border-cyan-400/30 bg-cyan-400/10 px-2 py-1 text-cyan-300">Case de impacto</span>
+        <span class="rounded-md border border-cyan-400/30 bg-cyan-400/10 px-2 py-1 text-cyan-300">{t.ui.impactBadge}</span>
         <span>{impactCase.period}</span>
       </div>
       <h3 class="mt-5 font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">{impactCase.name}</h3>

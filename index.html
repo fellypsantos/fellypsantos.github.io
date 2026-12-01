@@ -2,6 +2,38 @@
 <html lang="pt-BR" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Detecção automática de idioma: mostra / (português) ou /en/ (inglês) conforme o navegador.
+      // Roda antes do site carregar, para não "piscar" no idioma errado.
+      (function () {
+        try {
+          var page = document.documentElement.lang.indexOf('en') === 0 ? 'en' : 'pt';
+          var params = new URLSearchParams(location.search);
+          var chosen = params.get('lang');
+          var saved = null;
+          try {
+            if (chosen === 'pt' || chosen === 'en') localStorage.setItem('lang', chosen);
+            saved = localStorage.getItem('lang');
+          } catch (e) {}
+          if (chosen === 'pt' || chosen === 'en') {
+            // escolha explícita pelo botão de idioma: limpa a URL e respeita a escolha
+            params.delete('lang');
+            var qs = params.toString();
+            history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+            saved = chosen;
+          }
+          // robôs de busca e de prévia de links veem a página pedida, sem redirecionamento
+          if (/bot|crawl|spider|slurp|lighthouse|facebookexternalhit|embedly|preview/i.test(navigator.userAgent)) return;
+          var want = saved;
+          if (want !== 'pt' && want !== 'en') {
+            var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+            want = 'en';
+            for (var i = 0; i < langs.length; i++) if (/^pt/i.test(langs[i])) want = 'pt';
+          }
+          if (want !== page) location.replace((want === 'en' ? '/en/' : '/') + location.hash);
+        } catch (e) {}
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#05060a" />
     <title>Fellyp Santos — Desenvolvedor Full Stack Sênior · React, Laravel, Node.js</title>
@@ -12,6 +44,12 @@
     <meta property="og:title" content="Fellyp Santos — Desenvolvedor Full Stack Sênior" />
     <meta property="og:description" content="Apps reais, publicados e usados por pessoas reais." />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://fellypsantos.github.io/" />
+    <link rel="canonical" href="https://fellypsantos.github.io/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://fellypsantos.github.io/" />
+    <link rel="alternate" hreflang="en" href="https://fellypsantos.github.io/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://fellypsantos.github.io/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body class="bg-ink-950 text-slate-200 antialiased">
