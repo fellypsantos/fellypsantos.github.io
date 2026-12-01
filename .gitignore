@@ -7,3 +7,7 @@ dist
 Profile.pdf
 *.pdf
 fenrir sistemas logo horizontal.png
+
+# documentação e instruções locais do projeto (não publicar)
+docs/
+CLAUDE.md
