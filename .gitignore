@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+*.local
+
+# arquivos pessoais / de trabalho (não publicar)
+Profile.pdf
+*.pdf
+fenrir sistemas logo horizontal.png
